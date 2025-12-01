@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人单页作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-sVYN3xfG3YrUtVwCZ1ZkW9Pt3VnBoUTszO2k12ghqzPaWY5Avzkdxl3pNGdisz8Iky3Uczdlz7YT1DoEPaI2mQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #eef2ff, #fdf2f8);
+      --primary: #6366f1;
+      --secondary: #ec4899;
+      --accent: #0ea5e9;
+      --text-dark: #0f172a;
+      --text-light: #475569;
+      --card-bg: #ffffff;
+      --shadow: 0 20px 45px rgba(15, 23, 42, 0.15);
+    }
+    body.dark {
+      --bg-gradient: linear-gradient(135deg, #0f172a, #1e1b4b);
+      --card-bg: #1f2937;
+      --text-dark: #f8fafc;
+      --text-light: #94a3b8;
+      --shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-dark);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.75);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+      transition: background 0.3s ease;
+    }
+    body.dark header {
+      background: rgba(15, 23, 42, 0.7);
+    }
+    header .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    nav a:hover::after {
+      transform: scaleX(1);
+    }
+    main {
+      padding-top: 90px;
+    }
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 32px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 48px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      margin-bottom: 16px;
+    }
+    .hero-text p {
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(120deg, var(--primary), var(--secondary));
+      color: #fff;
+      box-shadow: 0 15px 30px rgba(99, 102, 241, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .hero-photo {
+      display: flex;
+      justify-content: center;
+    }
+    .hero-photo img {
+      width: 320px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 45% 55% 45% 55% / 60% 40% 60% 40%;
+      border: 8px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow);
+    }
+    .ai-banner {
+      margin-top: 40px;
+      background: linear-gradient(120deg, rgba(99, 102, 241, 0.1), rgba(14, 165, 233, 0.1));
+      border: 1px dashed rgba(99, 102, 241, 0.3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .ai-banner i {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+    .carousel {
+      position: relative;
+    }
+    .carousel-track {
+      display: flex;
+      overflow: hidden;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.6s ease;
+    }
+    .carousel-track img {
+      width: 100%;
+      flex-shrink: 0;
+      height: 420px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.8);
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .carousel-btn.prev { left: 16px; }
+    .carousel-btn.next { right: 16px; }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .dots button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(99, 102, 241, 0.3);
+      cursor: pointer;
+    }
+    .dots button.active {
+      background: var(--primary);
+    }
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .tag {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .portfolio-grid, .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .portfolio-item, .blog-item {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .portfolio-item:hover, .blog-item:hover {
+      transform: translateY(-6px);
+    }
+    .portfolio-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .portfolio-item .info {
+      padding: 20px;
+    }
+    .contact form {
+      display: grid;
+      gap: 16px;
+    }
+    .contact input, .contact textarea {
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.7);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    footer {
+      text-align: center;
+      padding: 32px;
+      color: var(--text-light);
+    }
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+    .social a.xhs {
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #ff2442 !important;
+    }
+    .social a::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .social a:hover::after {
+      opacity: 1;
+    }
+    .social a:hover {
+      transform: scale(1.1);
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 32px;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .ai-panel {
+      width: min(960px, 100%);
+      height: min(640px, 90vh);
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .ai-header {
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+    }
+    .ai-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .ai-actions button {
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.12);
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chat-area {
+      flex: 1;
+      padding: 24px 32px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .message {
+      max-width: 70%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      position: relative;
+      animation: fadeUp 0.4s ease;
+    }
+    .message.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .message.ai {
+      align-self: flex-start;
+      background: rgba(99, 102, 241, 0.15);
+      border-bottom-left-radius: 4px;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .typing-indicator {
+      display: none;
+      align-self: flex-start;
+      gap: 6px;
+    }
+    .typing-indicator span {
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: bounce 0.8s infinite;
+    }
+    .typing-indicator span:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    .typing-indicator span:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .ai-input {
+      padding: 24px 32px;
+      border-top: 1px solid rgba(99, 102, 241, 0.15);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .ai-input textarea {
+      flex: 1;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 16px;
+      resize: none;
+      min-height: 48px;
+      font-family: inherit;
+      background: rgba(99, 102, 241, 0.08);
+    }
+    .ai-input button {
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ai-input .voice {
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--primary);
+    }
+    .back-to-top {
+      position: fixed;
+      right: 32px;
+      bottom: 32px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(120deg, var(--secondary), var(--primary));
+      color: #fff;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: none;
+      z-index: 1500;
+    }
+    @media (max-width: 768px) {
+      header .nav {
+        flex-direction: column;
+        gap: 12px;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .card {
+        padding: 32px;
+      }
+      .ai-panel {
+        height: 100vh;
+        border-radius: 0;
+      }
+      .ai-input {
+        flex-direction: column;
+      }
+      .ai-input button {
+        width: 100%;
+        border-radius: 14px;
+        height: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">YourName</div>
+      <nav>
+        <ul>
+          <li><a href="#home">首页</a></li>
+          <li><a href="#about">关于</a></li>
+          <li><a href="#portfolio">作品集</a></li>
+          <li><a href="#" class="open-ai">AI助手</a></li>
+          <li><a href="#contact">联系</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="card hero">
+        <div class="hero-text">
+          <p>你好，我是</p>
+          <h1>陈语舟 · 创意前端与AI体验设计师</h1>
+          <p>专注于构建优雅的前端交互和贴近用户的智能体验。热爱探索AI与设计的交叉点，让更多灵感落地。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary open-ai"><i class="fa-solid fa-robot"></i>启动AI助手</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'});">
+              <i class="fa-solid fa-grid-2"></i>查看作品
+            </button>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=640&q=80" alt="个人照片">
+        </div>
+      </div>
+      <div class="card ai-banner">
+        <i class="fa-solid fa-sparkles"></i>
+        <div>
+          <h3>AI助手 · 灵感捕手</h3>
+          <p>随时提出想法、头脑风暴或获取快速反馈，点击下方按钮进入对话。</p>
+        </div>
+        <button class="btn btn-primary open-ai">开始对话</button>
+      </div>
+    </section>
+
+    <section id="carousel">
+      <div class="card carousel">
+        <div class="carousel-track" id="carouselTrack">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80" alt="作品1">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80" alt="作品2">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="作品3">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="作品4">
+        </div>
+        <button class="carousel-btn prev"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="carousel-btn next"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="dots" id="carouselDots"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="card about">
+        <div>
+          <h2>关于我</h2>
+          <p>拥有7年多前端和产品设计经验，擅长建立从0到1的产品体验，以用户行为和数据驱动迭代。近年来深耕AI产品体验设计，结合Prompt策略、可用性研究和视觉呈现，为品牌打造具备温度与效率的智能助手。</p>
+          <p>相信“有故事的产品才会被记住”，在项目中注重叙事结构、信息层级与微交互，帮助复杂信息更好地被理解。</p>
+        </div>
+        <div>
+          <h3>技能与兴趣</h3>
+          <div class="tags">
+            <span class="tag"><i class="fa-solid fa-pen-nib"></i>UI/UX</span>
+            <span class="tag"><i class="fa-solid fa-code"></i>Vue / React</span>
+            <span class="tag"><i class="fa-solid fa-brain"></i>AI Prompting</span>
+            <span class="tag"><i class="fa-solid fa-chart-line"></i>数据可视化</span>
+            <span class="tag"><i class="fa-solid fa-compass-drafting"></i>品牌视觉</span>
+            <span class="tag"><i class="fa-solid fa-mug-hot"></i>手冲咖啡</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <div>
+            <h2>作品集</h2>
+            <p>挑选近期代表案例，涵盖品牌官网、AI SaaS仪表盘以及互动叙事项目。</p>
+          </div>
+          <button class="btn btn-secondary" id="openAllWorks">打开全部</button>
+        </div>
+        <div class="portfolio-grid">
+          <div class="portfolio-item" data-title="AI品牌官网" data-desc="为AI品牌打造充满科技感的官网体验，支持黑暗模式与微交互。">
+            <img src="https://images.unsplash.com/photo-1483058712412-4245e9b90334?auto=format&fit=crop&w=800&q=80" alt="作品A">
+            <div class="info">
+              <h4>AI品牌官网</h4>
+              <p>品牌形象&互动动画</p>
+            </div>
+          </div>
+          <div class="portfolio-item" data-title="创作者仪表盘" data-desc="帮助创作者管理内容、分析反馈的统一后台，带智能建议模块。">
+            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80" alt="作品B">
+            <div class="info">
+              <h4>创作者仪表盘</h4>
+              <p>数据可视化&AI助手</p>
+            </div>
+          </div>
+          <div class="portfolio-item" data-title="沉浸式叙事体验" data-desc="结合视差滚动与音效的叙事页面，讲述品牌成长故事。">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="作品C">
+            <div class="info">
+              <h4>沉浸式叙事体验</h4>
+              <p>视差滚动&故事线</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <div class="card">
+        <h2>小型博客</h2>
+        <p>记录探索AI产品体验的灵感与方法论。</p>
+        <div class="blog-grid">
+          <article class="blog-item">
+            <div style="padding:24px;">
+              <h4>Prompt设计的四个层级</h4>
+              <p>如何从角色设定到语气风格，让AI回答更贴合品牌调性。</p>
+              <small>2025-10-12</small>
+            </div>
+          </article>
+          <article class="blog-item">
+            <div style="padding:24px;">
+              <h4>用微交互提高AI助手信任感</h4>
+              <p>加载动画、反馈文案、响应轨迹等细节如何影响用户情绪。</p>
+              <small>2025-09-28</small>
+            </div>
+          </article>
+          <article class="blog-item">
+            <div style="padding:24px;">
+              <h4>设计系统与生成式AI的协作</h4>
+              <p>在组件化体系中为AI接口预留空间，兼顾效率与自由度。</p>
+              <small>2025-08-30</small>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="card contact">
+        <h2>联系我</h2>
+        <p>如果你有合作、演讲或咨询需求，欢迎通过表单留言。</p>
+        <form>
+          <input type="text" placeholder="姓名" required>
+          <input type="email" placeholder="邮箱" required>
+          <textarea rows="5" placeholder="留言内容" required></textarea>
+          <button type="submit" class="btn btn-primary" style="border-radius:16px;align-self:flex-start;">发送消息</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="social">
+      <a href="#" style="background:#00a1d6;" aria-label="Bilibili" data-tip="Bilibili"><i class="fa-brands fa-bilibili"></i></a>
+      <a href="#" style="background:#07c160;" aria-label="微信" data-tip="微信"><i class="fa-brands fa-weixin"></i></a>
+      <a href="#" style="background:#000000;" aria-label="抖音" data-tip="抖音"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="#" class="xhs" aria-label="小红书" data-tip="小红书">小红书</a>
+    </div>
+    <p>© 2025 陈语舟 · All Rights Reserved</p>
+  </footer>
+
+  <button class="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <div class="modal" id="aiModal">
+    <div class="ai-panel">
+      <div class="ai-header">
+        <div>
+          <h3><i class="fa-solid fa-robot" style="color:var(--primary); margin-right:8px;"></i>AI助手</h3>
+          <p style="color:var(--text-light);">快速头脑风暴、整理灵感与规划方案</p>
+        </div>
+        <div class="ai-actions">
+          <button id="toggleTheme">切换主题</button>
+          <button id="exportChat">导出对话</button>
+          <button id="clearChat">清空记录</button>
+          <button id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="chat-area" id="chatArea">
+        <div class="message ai">你好，我是你的AI创意伙伴，今天想聊些什么？</div>
+        <div class="typing-indicator" id="typingIndicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="ai-input">
+        <textarea id="chatInput" placeholder="输入内容…"></textarea>
+        <button class="voice" id="voiceBtn"><i class="fa-solid fa-microphone"></i></button>
+        <button id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-modal modal" id="portfolioModal">
+    <div class="ai-panel" style="max-width:600px;height:auto;">
+      <div class="ai-header">
+        <h3 id="portfolioTitle">作品详情</h3>
+        <button id="closePortfolio"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div style="padding:24px;" id="portfolioDesc">内容加载中...</div>
+    </div>
+  </div>
+
+  <script>
+    const doc = document.documentElement;
+    const openAiButtons = document.querySelectorAll('.open-ai');
+    const aiModal = document.getElementById('aiModal');
+    const closeModal = document.getElementById('closeModal');
+    const chatArea = document.getElementById('chatArea');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const clearChat = document.getElementById('clearChat');
+    const exportChat = document.getElementById('exportChat');
+    const toggleTheme = document.getElementById('toggleTheme');
+    const voiceBtn = document.getElementById('voiceBtn');
+    const backToTop = document.querySelector('.back-to-top');
+    const portfolioModal = document.getElementById('portfolioModal');
+    const closePortfolio = document.getElementById('closePortfolio');
+    const portfolioTitle = document.getElementById('portfolioTitle');
+    const portfolioDesc = document.getElementById('portfolioDesc');
+
+    openAiButtons.forEach(btn => btn.addEventListener('click', () => aiModal.classList.add('active')));
+    closeModal.addEventListener('click', () => aiModal.classList.remove('active'));
+    aiModal.addEventListener('click', (e) => {
+      if (e.target === aiModal) aiModal.classList.remove('active');
+    });
+
+    function appendMessage(text, sender = 'ai') {
+      const msg = document.createElement('div');
+      msg.className = `message ${sender}`;
+      msg.textContent = text;
+      chatArea.insertBefore(msg, typingIndicator);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function simulateAiResponse(userText) {
+      typingIndicator.style.display = 'flex';
+      setTimeout(() => {
+        typingIndicator.style.display = 'none';
+        const templates = [
+          `我理解你的想法：“${userText}”，可以从用户痛点、场景流程和价值亮点三个方向拆解。`,
+          `如果把“${userText}”变成故事，你希望谁作为主角？试试用旅程地图描述。`,
+          `可以考虑先收集数据，再用AI生成不同方案，对“${userText}”逐步迭代。`
+        ];
+        const text = templates[Math.floor(Math.random() * templates.length)];
+        typewriter(text);
+      }, 1200);
+    }
+
+    function typewriter(text) {
+      const msg = document.createElement('div');
+      msg.className = 'message ai';
+      chatArea.insertBefore(msg, typingIndicator);
+      let index = 0;
+      const interval = setInterval(() => {
+        msg.textContent += text[index];
+        index++;
+        if (index >= text.length) {
+          clearInterval(interval);
+        }
+        chatArea.scrollTop = chatArea.scrollHeight;
+      }, 40);
+    }
+
+    function handleSend() {
+      const value = chatInput.value.trim();
+      if (!value) return;
+      appendMessage(value, 'user');
+      chatInput.value = '';
+      simulateAiResponse(value);
+    }
+
+    sendBtn.addEventListener('click', handleSend);
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleSend();
+      }
+    });
+
+    clearChat.addEventListener('click', () => {
+      chatArea.querySelectorAll('.message').forEach((node, index) => {
+        if (index === 0) return;
+        node.remove();
+      });
+    });
+
+    exportChat.addEventListener('click', () => {
+      const logs = Array.from(chatArea.querySelectorAll('.message'))
+        .map(msg => `${msg.classList.contains('user') ? '【我】' : '【AI】'} ${msg.textContent}`)
+        .join('\\n');
+      const blob = new Blob([logs], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `chat-${Date.now()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    toggleTheme.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+
+    voiceBtn.addEventListener('click', () => {
+      voiceBtn.innerHTML = '<i class="fa-solid fa-waveform"></i>';
+      voiceBtn.classList.add('recording');
+      setTimeout(() => {
+        voiceBtn.innerHTML = '<i class="fa-solid fa-microphone"></i>';
+        voiceBtn.classList.remove('recording');
+        appendMessage('（语音已转换为文字，示例内容）', 'user');
+        simulateAiResponse('语音示例');
+      }, 2000);
+    });
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTop.style.display = 'flex';
+      } else {
+        backToTop.style.display = 'none';
+      }
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Carousel
+    const track = document.getElementById('carouselTrack');
+    const images = track.querySelectorAll('img');
+    const prevBtn = document.querySelector('.carousel-btn.prev');
+    const nextBtn = document.querySelector('.carousel-btn.next');
+    const dotsContainer = document.getElementById('carouselDots');
+    let index = 0;
+
+    images.forEach((_, i) => {
+      const dot = document.createElement('button');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+    const dots = dotsContainer.querySelectorAll('button');
+
+    function goToSlide(i) {
+      index = (i + images.length) % images.length;
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[index].classList.add('active');
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(index - 1));
+    nextBtn.addEventListener('click', () => goToSlide(index + 1));
+
+    setInterval(() => goToSlide(index + 1), 5000);
+
+    // Portfolio modal
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+      item.addEventListener('click', () => {
+        portfolioTitle.textContent = item.dataset.title;
+        portfolioDesc.textContent = item.dataset.desc;
+        portfolioModal.classList.add('active');
+      });
+    });
+    document.getElementById('openAllWorks').addEventListener('click', () => {
+      portfolioTitle.textContent = '更多作品';
+      portfolioDesc.innerHTML = '<ul><li>交互式数据故事</li><li>多模态AI工作台</li><li>品牌全渠道体验</li></ul>';
+      portfolioModal.classList.add('active');
+    });
+    closePortfolio.addEventListener('click', () => portfolioModal.classList.remove('active'));
+    portfolioModal.addEventListener('click', (e) => {
+      if (e.target === portfolioModal) portfolioModal.classList.remove('active');
+    });
+
+    // AI助手加载动画
+    const loader = document.createElement('div');
+    loader.className = 'typing-indicator';
+    loader.innerHTML = '<span></span><span></span><span></span>';
+  </script>
+</body>
+</html>
+
